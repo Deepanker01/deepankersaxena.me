@@ -221,3 +221,5 @@ html,body{margin:0;background:#f7f3e8}
 
 .pxsite .hd-toggle { font: inherit; font-size: 12px; background: transparent; color: #5a6482; border: 1px solid #b9bdcb; border-radius: 0; padding: 7px 12px; cursor: pointer; letter-spacing: .04em; }
 .pxsite .hd-toggle:hover, .pxsite .hd-toggle:focus-visible { color: #1f2a52; border-color: #1f2a52; }
+
+.pxsite .faq details p a { color: inherit; text-decoration: underline; }
