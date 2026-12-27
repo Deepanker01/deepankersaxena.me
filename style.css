@@ -1,0 +1,223 @@
+@font-face{font-family:'Press Start 2P';font-display:swap;src:url(assets/ps2p.ttf) format('truetype')}
+html,body{margin:0;background:#f7f3e8}
+/* Deepanker Saxena - light pixel-art theme (matches What AI Can't See covers) */
+
+.pxsite {
+  --paper: #f7f3e8;
+  --paper-2: #fffdf6;
+  --ink: #22315c;
+  --ink-soft: #4a5878;
+  --coral: #ff6b5e;
+  --teal: #2ec4b6;
+  --sun: #ffd166;
+
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  border-radius: 8px;
+  padding-bottom: 8px;
+}
+
+/* drifting pixel clouds */
+.pxsite .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.pxsite .cloud {
+  position: absolute;
+  width: 64px; height: 24px;
+  background: #ffffff;
+  box-shadow:
+    0 -8px 0 0 #ffffff,
+    16px -16px 0 0 #ffffff,
+    32px -8px 0 0 #ffffff,
+    8px 8px 0 0 #eef6fa;
+  opacity: 0.9;
+  animation: pxdrift 60s linear infinite;
+}
+.pxsite .cloud.c1 { top: 12%; left: -80px; }
+.pxsite .cloud.c2 { top: 30%; left: -200px; animation-duration: 90s; animation-delay: -30s; transform: scale(0.7); animation-name: pxdrift2; }
+.pxsite .cloud.c3 { top: 6%;  left: -320px; animation-duration: 120s; animation-delay: -70s; transform: scale(1.3); animation-name: pxdrift3; }
+@keyframes pxdrift { to { transform: translateX(120vw); } }
+@keyframes pxdrift2 { to { transform: translateX(120vw) scale(0.7); } }
+@keyframes pxdrift3 { to { transform: translateX(120vw) scale(1.3); } }
+
+.pxsite .hero, .pxsite .menu, .pxsite .faq, .pxsite footer {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.pxsite .hero { text-align: center; padding-top: 48px; }
+
+.pxsite .masthead {
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  margin: 0 0 28px;
+}
+
+.pxsite h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(26px, 6vw, 44px);
+  line-height: 1.35;
+  margin: 0 0 18px;
+  text-shadow: 4px 4px 0 var(--sun);
+}
+
+.pxsite .tagline { font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+.pxsite .location { color: var(--ink-soft); font-size: 13px; margin: 0 0 32px; }
+
+.pxsite .photo-frame {
+  margin: 0 auto 12px;
+  max-width: 360px;
+  background: var(--paper-2);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 0 var(--teal);
+  padding: 10px 10px 14px;
+}
+.pxsite .photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--ink);
+}
+.pxsite .photo-frame img.pix { image-rendering: pixelated; }
+.pxsite .photo-frame figcaption {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 10px 4px 12px;
+}
+
+.pxsite .hint {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: var(--coral);
+  letter-spacing: 1px;
+  margin: 34px 0 18px;
+  animation: pxblink 1.4s steps(2, start) infinite;
+}
+@keyframes pxblink { 50% { opacity: 0.25; } }
+
+.pxsite .pixel-btn {
+  display: block;
+  width: 100%;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: left;
+  color: var(--paper-2);
+  background: var(--ink);
+  border: 0;
+  padding: 16px 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 0 #141d38;
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2), background 120ms;
+  user-select: none;
+  list-style: none;
+}
+.pxsite .pixel-btn::-webkit-details-marker { display: none; }
+.pxsite .pixel-btn:hover { background: #2e417a; }
+.pxsite .pixel-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 0 #141d38; }
+
+.pxsite .pixel-btn.small {
+  display: inline-block;
+  width: auto;
+  font-size: 9px;
+  padding: 10px 14px;
+  background: var(--coral);
+  box-shadow: 0 4px 0 0 #c94a3f;
+  text-align: center;
+  text-decoration: none;
+}
+.pxsite .pixel-btn.small:hover { background: #ff8276; }
+.pxsite .pixel-btn.small:active { transform: translateY(3px); box-shadow: 0 1px 0 0 #c94a3f; }
+
+.pxsite .menu { display: flex; flex-direction: column; gap: 14px; margin-bottom: 56px; }
+
+.pxsite .panel[open] > .pixel-btn { background: var(--teal); box-shadow: 0 6px 0 0 #1d8a80; color: #08302c; }
+.pxsite .panel[open] > .pixel-btn:hover { background: #46d4c6; }
+
+.pxsite .panel-body {
+  background: var(--paper-2);
+  border: 4px solid var(--ink);
+  border-top: 0;
+  padding: 18px 20px 20px;
+  box-shadow: 8px 8px 0 0 rgba(34, 49, 92, 0.15);
+}
+.pxsite .panel-body h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  margin: 4px 0 14px;
+}
+.pxsite .panel-body p { margin: 0 0 12px; }
+.pxsite .panel-body ul { margin: 0; padding-left: 20px; }
+.pxsite .panel-body li { margin-bottom: 10px; }
+.pxsite .panel-body a { color: var(--ink); text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+.pxsite .panel-body a:hover { color: var(--coral); }
+
+.pxsite .links { list-style: none; padding-left: 0 !important; }
+.pxsite .links li { margin-bottom: 8px; }
+.pxsite .links a { font-weight: 700; }
+
+.pxsite .faq { margin-bottom: 56px; }
+.pxsite .faq h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  text-align: center;
+  margin: 0 0 20px;
+}
+.pxsite .faq details {
+  background: var(--paper-2);
+  border: 3px solid var(--ink);
+  margin-bottom: 10px;
+}
+.pxsite .faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 12px 16px;
+  list-style: none;
+}
+.pxsite .faq summary::-webkit-details-marker { display: none; }
+.pxsite .faq summary::before { content: "+ "; color: var(--coral); }
+.pxsite .faq details[open] summary::before { content: "- "; }
+.pxsite .faq details p { margin: 0; padding: 0 16px 14px; font-size: 14px; color: var(--ink-soft); }
+
+.pxsite footer {
+  text-align: center;
+  padding-bottom: 48px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.pxsite footer .tiny { font-size: 11px; }
+
+@media (min-width: 768px) {
+  .pxsite .hero { padding-top: 72px; }
+  .pxsite .photo-frame { max-width: 420px; }
+}
+
+.pxsite, .pxsite * { box-sizing: border-box; }
+
+.pxsite .hero-photo, .pxsite .stage-photo { background: var(--paper-2); border: 4px solid var(--ink); box-shadow: 8px 8px 0 0 var(--teal); padding: 10px; }
+.pxsite .hero-photo { max-width: 360px; margin: 0 auto 30px; }
+.pxsite .stage-photo { margin: 0 8px 22px 0; }
+.pxsite .hero-photo img, .pxsite .stage-photo img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); }
+@media (min-width: 768px) { .pxsite .hero-photo { max-width: 440px; } }
+.pxsite .seen { margin: 0 auto 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pxsite .seen p { width: 100%; margin: 0 0 4px; font-family: "Press Start 2P", monospace; font-size: 9px; }
+.pxsite .seen a { border: 3px solid var(--ink); background: var(--paper-2); color: var(--ink); font-weight: 700; font-size: 13px; padding: 4px 10px; text-decoration: none; box-shadow: 3px 3px 0 0 var(--sun); }
+.pxsite .panel-body ul.entries { list-style: none; padding-left: 0; }
+.pxsite .panel-body .entries li { border-top: 3px dotted rgba(34, 49, 92, 0.25); padding-top: 12px; margin-bottom: 14px; }
+.pxsite .panel-body .entries p { margin: 0 0 4px; font-size: 14px; overflow-wrap: anywhere; }
+.pxsite .panel-body .entries p.e-title { font-weight: 700; font-size: 15px; line-height: 1.45; }
+.pxsite .panel-body .entries p.e-meta { font-size: 12px; color: var(--ink-soft); }
+.pxsite img.pix { image-rendering: pixelated; }
+.pxsite .hero-photo { margin-bottom: 22px; }
+.pxsite .hd-bar { margin: 0 0 28px; }
+
+.pxsite .hd-toggle { font: inherit; font-size: 12px; background: transparent; color: #5a6482; border: 1px solid #b9bdcb; border-radius: 0; padding: 7px 12px; cursor: pointer; letter-spacing: .04em; }
+.pxsite .hd-toggle:hover, .pxsite .hd-toggle:focus-visible { color: #1f2a52; border-color: #1f2a52; }
