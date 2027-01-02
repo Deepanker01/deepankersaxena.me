@@ -1,6 +1,6 @@
 # Deepanker Saxena
 
-> Deepanker Saxena is GM and Head of Product for Document Verification, Biometrics, Age Assurance and Reusable Identity at Socure, based in New York. He works to stop identity fraud and deepfakes, leads age assurance work to keep kids safe online, and works on accessibility and inclusive identity products. He was named to Okta's Identity 25 in 2026.
+> Deepanker Saxena is GM and Head of Product for Document Verification, Biometrics and Age Assurance at Socure, based in New York. He works to stop identity fraud and deepfakes, leads age assurance work to keep kids safe online, and works on accessibility and inclusive identity products. He was named to Okta's Identity 25 in 2026.
 
 Official website: https://deepankersaxena.me/
 
@@ -8,7 +8,8 @@ This is the Deepanker Saxena who works at Socure in identity verification. He is
 
 ## Facts
 
-- Role: GM and Head of Product, Document Verification, Biometrics, Age Assurance and Reusable Identity, Socure (joined 2018 as its first product hire)
+- Role: GM and Head of Product, Document Verification, Biometrics and Age Assurance, Socure (joined 2018 as its first product hire)
+- Also leads reusable identity products at Socure
 - Earlier: payments product at Zoho
 - Education: Vellore Institute of Technology
 - Recognition: Okta Identity 25, 2026
